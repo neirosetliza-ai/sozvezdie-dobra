@@ -10,6 +10,49 @@ article{display:grid;grid-template-columns:39% 61%;width:min(1000px,94vw);backgr
 #tabs button{border-radius:30px}main{padding:2vh 0}#grid{margin:2vh 0}.tile,.hole{height:clamp(54px,calc((100dvh - 308px)/5),158px)}
 h1{font-size:clamp(27px,3.1vw,48px)}.symbol{font-size:clamp(85px,12vw,164px);display:grid;place-items:center;position:relative;width:100%;height:100%;background:radial-gradient(circle,#fff9ee99 0 38%,transparent 38.5%)}.symbol:before,.symbol:after{content:"✦";position:absolute;color:white;font-size:54px;top:10%;left:12%}.symbol:after{top:auto;left:auto;bottom:9%;right:12%}
 @media(max-width:740px){#tabs{gap:4px}#tabs button{padding:9px 7px;font-size:12px}.tile,.hole{height:8.5vh}.symbol{height:19vh}header nav{margin-top:0}}
+body[data-m="1"]{background:radial-gradient(ellipse at 72% 52%,#663574 0,#33194d 39%,#190e30 85%);color:#fff0d2}
+body[data-m="2"]{background:linear-gradient(135deg,#fff3df,#e4b996);color:#562d39}
+[data-m="2"] main button{background:#68374612;color:#562d39}
+[data-m="2"] #tabs button[aria-pressed=true],[data-m="2"] main .gold,[data-m="2"] #action{background:#683342;color:#fff1d6}
+[data-m="2"] #count,[data-m="2"] small{color:#813f35}
+body:not([data-m="0"]) header>div{display:none}
+body:not([data-m="0"]) header{position:absolute;right:0;top:0}
+body:not([data-m="0"]) main{position:relative}
+body:not([data-m="0"]) #tabs{justify-content:start;margin:0;padding-bottom:1.6vh;border-bottom:1px solid #ac806755}
+body:not([data-m="0"]) #grid{display:flex;align-items:center;min-height:calc(94dvh - 138px);margin:1vh 0;gap:0}
+body:not([data-m="0"]) footer{border-top:1px solid #ac806755;padding-top:1.4vh}
+.intro{width:42%;position:relative;z-index:1;padding-left:2%}.intro h2{font-weight:400;font-size:clamp(38px,min(5.1vw,8vh),76px);line-height:1.02;margin:22px 0}.intro p{max-width:350px;line-height:1.45;font-size:19px;min-height:56px}
+#action,.reading button{background:linear-gradient(125deg,#ffe8af,#edb076);color:#392041;border-radius:50px;padding:15px 28px;font-size:18px}button:disabled{cursor:default}
+.scene{position:relative;width:58%;text-align:center}.scene svg{width:100%;max-height:calc(93vh - 156px);display:block;overflow:visible}
+#hit{position:absolute;inset:20% 22% 13%;border-radius:50%;background:transparent;box-shadow:none}
+[data-m="2"] #hit{inset:48% 25% 5%;background:transparent}
+#hit:hover{box-shadow:none}#hit:focus-visible{outline:2px dashed #ffd784}
+#fog,.twinkle{animation:pulse 3s infinite alternate ease-in-out}
+@keyframes pulse{from{opacity:.35}to{opacity:1}}
+#palms{animation:hovering 4s infinite alternate ease-in-out}
+@keyframes hovering{to{transform:translateY(-12px)}}
+.mix #fog{animation:pulse .34s infinite alternate}
+.mix #palms{animation:hovering .32s infinite alternate}
+.tarot{position:absolute;top:50%;left:50%;width:19%;aspect-ratio:.61;border:2px solid #ffd791;border-radius:9px;background:repeating-radial-gradient(circle,#ffc78a22 1px,transparent 2px 8px),linear-gradient(45deg,#391452,#894370);box-shadow:inset 0 0 0 5px #421f53,inset 0 0 0 6px #ffc684,0 6px 18px #18042399;color:#ffdc91;display:grid;place-items:center;font:clamp(32px,6vw,88px) Georgia;animation:deal 2.5s both;animation-delay:var(--delay)}
+@keyframes deal{0%{opacity:0;transform:translate(-50%,-50%) scale(.1)}16%,49%,79%{opacity:1;transform:translate(-50%,-50%) rotate(0)}32%,66%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--rot))}91%{transform:translate(-50%,-58%) scale(1.38)}100%{transform:translate(-50%,-55%) scale(2) rotateY(90deg)}}
+.reading{text-align:center;border-radius:24px;padding:clamp(20px,4vh,44px) clamp(22px,4vw,52px);width:min(540px,93vw);border:2px solid #edbd80;box-shadow:inset 0 0 0 7px #371746,inset 0 0 0 8px #d6a968;background:radial-gradient(ellipse at top,#8f4a79,#411f59 49%,#241238);color:#fff2d7}
+.reading h2{font-size:clamp(29px,4.5vh,45px);margin:12px 0;font-weight:400;line-height:1.06}.reading p{font-size:clamp(18px,2.65vh,24px);line-height:1.4}.reading svg{display:block;margin:1.5vh auto;width:min(19vh,160px)}.reading small{color:#ffd892}.reading nav{justify-content:center}
+[data-m="2"] .reading{background:linear-gradient(145deg,#fff6df,#ffd7aa);color:#592a33;box-shadow:inset 0 0 0 7px #fff2d9,inset 0 0 0 9px #b56644}
+[data-m="2"] .reading small{color:#883d30}[data-m="2"] .reading button{background:#683342;color:#fff2df}
+#parcel,#lid,#bow,#leftArm,#rightArm,#ribbon{transform-box:fill-box;transform-origin:center}
+#parcel{opacity:0}#leftArm,#rightArm{transform-origin:50% 15%}
+.packing #parcel,.ready #parcel,.opening #parcel{opacity:1;transform:translateY(38px) scale(1.43)}
+.packing #parcel{animation:pack 2.4s both}
+@keyframes pack{0%{opacity:0;transform:translateY(60px) scale(.4)}24%,74%{opacity:1;transform:none}100%{transform:translateY(38px) scale(1.43)}}
+.packing #leftArm{animation:reach 2.4s}.packing #rightArm{animation:reach 2.4s;--turn:23deg}
+@keyframes reach{20%,70%{transform:rotate(var(--turn,-23deg))}43%,85%{transform:rotate(var(--turn,-23deg)) translateY(-25px)}}
+.packing #lid{animation:lid .6s .46s both}@keyframes lid{from{opacity:0;transform:translateY(-96px) rotate(14deg)}to{opacity:1;transform:none}}
+.packing #ribbon{animation:tie .36s 1s both}.packing #bow{animation:tie .5s 1.28s both}@keyframes tie{0%{transform:scale(0)}75%{transform:scale(1.16)}100%{transform:none}}
+.ready #parcel{animation:bob .85s infinite alternate}@keyframes bob{to{transform:translateY(28px) scale(1.46)}}
+.opening #lid,.opening #bow{animation:fly .68s both}@keyframes fly{to{transform:translate(75px,-210px) rotate(33deg);opacity:0}}
+.opening #shine{opacity:1;animation:tie .5s both}#shine{opacity:0}
+@media(max-width:820px){body:not([data-m="0"]) header{position:static;justify-content:center}body:not([data-m="0"]) #tabs{justify-content:center}body:not([data-m="0"]) #grid{flex-direction:column;justify-content:center;min-height:0}.intro,.scene{width:100%;text-align:center;padding:0}.intro h2{font-size:34px;margin:9px 0}.intro p{font-size:16px;margin:10px auto;min-height:42px}.intro small{display:none}.scene svg{max-height:47vh}.scene{max-width:520px}#action{font-size:16px;padding:10px 24px}footer{justify-content:center}}
+@media(prefers-reduced-motion:reduce){.scene *{animation:none!important}.tarot{display:none}}
 </style>
 <main><nav id="tabs" aria-label="Выберите игру"><button onclick="switchTo(0)">✦ Герои</button><button onclick="switchTo(1)">🔮 Предсказания</button><button onclick="switchTo(2)">🎁 Подарки</button></nav><header><div><small>✦ &nbsp; Вечер волонтёров</small><h1>Созвездие добра</h1><p>Назовите имя гостя и выберите для него номер</p></div><nav><button onclick="help()">Как играть</button><button onclick="edit()">Герои</button><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()" title="Во весь экран">⛶</button></nav></header><div id=grid></div><footer><nav><span id=count></span><button onclick="past()">История</button></nav><nav><button onclick="restart()">Новая игра</button><button class=gold onclick="finish()">✦ &nbsp; Финал</button></nav></footer></main>
 <dialog id=pop></dialog><script>
@@ -21,7 +64,7 @@ const hints=['Назовите имя гостя и выберите для не
 const icons=['🛋️ 🔋 📱 🧦 🦄 🚪 🫖 🪄 💫 👑 🚦 📅 🎬 🧥 ⏰ 👏 🎟️ 🎙️ 💌 🔑 ⚓ 🥞 🎻 🌟 ⏱️ ✈️ 🗺️ 🌱 🎨 🍽️','🕰️ 🌙 📦 🤝 🫂 🏖️ 🏆 ☂️ 🚀 🎭 🫶 💌 🛡️ 🏠 📞 ⏸️ 📣 🧸 🗺️ ☕ 🫖 🎨 🪑 💬 📸 🖌️ 🎫 👏 🚂 🎁'].map(a=>a.split(' '))
 const keys=['starsPlay1','starsForecast1','starsGift1'],sessions=[]
 let state,custom={},mode=0
-function switchTo(k){
+function switchTo(k){turn++;document.body.dataset.m=k;
  mode=k;state=sessions[k]
  if(!state)try{state=JSON.parse(localStorage.getItem(keys[k]))}catch{}
  document.querySelector('h1').textContent=labels[k];document.querySelector('header p').textContent=hints[k]
@@ -36,14 +79,14 @@ try{state=JSON.parse(localStorage.getItem('starsPlay1'));custom=JSON.parse(local
 function save(){sessions[mode]=state;try{localStorage.setItem(keys[mode],JSON.stringify(state))}catch{}}
 function fresh(){let order=names.map((_,i)=>i);for(let i=29;i;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}state={order,used:[]};save();draw()}
 function hero(i){return custom[i]||[names[i],...base[i],'']}
-function draw(){$('grid').innerHTML=state.order.map((v,j)=>state.used.includes(j)?'<div class=hole>✧</div>':'<button class=tile style="--a:'+pal[(j+Math.floor(j/6)*2)%6]+'" onclick="reveal('+j+')"><i></i>'+(j+1)+'</button>').join('');$('count').textContent='Осталось '+(30-state.used.length)+' из 30'}
+function draw(){if(mode)return stage();$('grid').innerHTML=state.order.map((v,j)=>state.used.includes(j)?'<div class=hole>✧</div>':'<button class=tile style="--a:'+pal[(j+Math.floor(j/6)*2)%6]+'" onclick="reveal('+j+')"><i></i>'+(j+1)+'</button>').join('');$('count').textContent='Осталось '+(30-state.used.length)+' из 30'}
 function show(s,plain=true){pop.innerHTML=plain?'<div class=paper>'+s+'</div>':s;if(!pop.open)pop.showModal();pop.scrollTop=0}
 const back='<button class=alt onclick="pop.close()">На поле</button>'
-function help(){if(mode)return show('<h2>'+labels[mode]+'</h2>'+(mode===1?'<p>«Звёзды изучили наши рабочие чаты и подготовили каждому по одному доброму прогнозу!»</p><p>Гость называет свободный номер для себя. Ведущий открывает карту и читает предсказание. Остальные продолжают в чате фразу «Пусть ещё…».</p><p>Дайте гостю время сделать снимок карты. Затем он приглашает следующего. На ход хватит 30 секунд.</p>':'<p>«Доброзон на связи! Доставка мгновенная, получение подтверждаем сердечком в чате».</p><p>Первый даритель выбирает номер. Откройте подарок. Даритель называет получателя и читает пожелание. Можно добавить пару слов от себя.</p><p>Получатель выбирает следующую посылку и дарит её тому, кто ещё ничего не получил. Записывайте имена в чат. Первому дарителю достаётся последняя посылка. На ход хватит 40 секунд.</p>')+'<p>Нажмите «На поле» или Esc. Когда все поучаствовали, выберите «Финал».</p>'+back)
+function help(){if(mode&&phase==="busy")return;if(mode)return show('<h2>'+labels[mode]+'</h2>'+(mode===1?'<p>«Звёзды изучили наши рабочие чаты и подготовили каждому по одному доброму прогнозу!»</p><p>Гость просит ведущего нажать на шар. Ведущий открывает карту и читает предсказание. Остальные продолжают в чате фразу «Пусть ещё…».</p><p>Дайте гостю время сделать снимок карты. Затем он приглашает следующего. На ход хватит 30 секунд.</p>':'<p>«Доброзон на связи! Доставка мгновенная, получение подтверждаем сердечком в чате».</p><p>Нажмите «Получить подарок». Дождитесь выдачи и нажмите на коробку. Даритель называет получателя и читает пожелание. Можно добавить пару слов от себя.</p><p>Получатель выбирает следующую посылку и дарит её тому, кто ещё ничего не получил. Записывайте имена в чат. Первому дарителю достаётся последняя посылка. На ход хватит 40 секунд.</p>')+'<p>Закройте карточку кнопкой внизу или клавишей Esc. Когда все поучаствовали, выберите «Финал».</p>'+back)
 show('<h2>Передайте ход</h2><p>Ведущий показывает окно игры. Назовите гостя, затем нажмите свободный номер. Прочитайте суперсилу и вспомните случай, когда этот человек её проявил.</p><p>Гости могут ответить на вопрос вслух или в чате. Если вы только познакомились, спросите, где пригодилась бы такая способность.</p><p>Нажмите «На поле» или Esc. Номер исчезнет, а гость выберет следующего участника. История позволяет снова посмотреть любую открытую карту.</p><p>Когда все получили комплимент, нажмите «Финал». Новая игра перемешает колоду.</p>'+back)}
-function restart(){show('<h2>Перемешать колоду?</h2><p>Все 30 номеров вернутся на поле. История этой партии очистится. Остальные игры и настройки героев сохранятся.</p><nav><button onclick="pop.close();fresh()">Начать заново</button>'+back+'</nav>')}
-function past(){show('<h2>Открытые карточки</h2><div id=history>'+(state.used.map(j=>'<button onclick="reveal('+j+',true)">'+(j+1)+' · '+esc(card(state.order[j])[0])+'</button>').join('')||'Пока все номера на поле.')+'</div><nav>'+back+'</nav>')}
-function finish(){if(mode)return show('<h2>'+(mode===1?'Звёзды передают слово вам':'Все посылки доставлены!')+'</h2><p>'+(mode===1?'Какое доброе предсказание вы хотите сделать для всей команды? Напишите в чат по одной строчке.':'Пусть у каждого из вас найдётся человек, который скажет «Давай я». Спасибо, что сегодня вы подарили друг другу столько тепла!')+'</p><nav><button onclick="pop.close();switchTo('+(mode===1?2:0)+')">'+(mode===1?'К подаркам':'К героям')+'</button>'+back+'</nav>')
+function restart(){if(mode&&phase==="busy")return;show('<h2>Перемешать колоду?</h2><p>Все 30 карточек вернутся на поле. История этой партии очистится. Остальные игры и настройки героев сохранятся.</p><nav><button onclick="pop.close();fresh()">Начать заново</button>'+back+'</nav>')}
+function past(){if(mode&&phase==="busy")return;show('<h2>Открытые карточки</h2><div id=history>'+(state.used.map(j=>'<button onclick="reveal('+j+',true)">'+(j+1)+' · '+esc(card(state.order[j])[0])+'</button>').join('')||'Пока все номера на поле.')+'</div><nav>'+back+'</nav>')}
+function finish(){if(mode&&phase==="busy")return;if(mode)return show('<h2>'+(mode===1?'Звёзды передают слово вам':'Все посылки доставлены!')+'</h2><p>'+(mode===1?'Какое доброе предсказание вы хотите сделать для всей команды? Напишите в чат по одной строчке.':'Пусть у каждого из вас найдётся человек, который скажет «Давай я». Спасибо, что сегодня вы подарили друг другу столько тепла!')+'</p><nav><button onclick="pop.close();switchTo('+(mode===1?2:0)+')">'+(mode===1?'К подаркам':'К героям')+'</button>'+back+'</nav>')
 show('<div style="text-align:center;font-size:54px;color:#b87a14">✦</div><h2>Главные герои — вы!</h2><b>Ваша суперсила — не проходить мимо.</b><p>Иногда кажется, что вы просто привезли коробку, ответили на сообщение или провели с кем-то час. А для кого-то именно с этого часа началась совсем другая история.</p><p>Спасибо, что однажды вы пришли. И что вы с нами.</p>'+back)}
 function art(i){
 let fur=['#f07d56','#8060b7','#e99932','#268d92','#db5975','#456bb4','#aa6961'][(i*3)%7],d='#302342',milk='#fff1d1'
@@ -53,7 +96,7 @@ let side=ear, mirror=s=>'<g transform="translate(360 0) scale(-1 1)">'+s+'</g>'
 let eye=circle(131,194,12,d)+circle(135,189,4,'white')+circle(103,218,12,'#ff9b8a')
 let badge=['☾','✎','♪','↗','✧','★','♥','⚙','✦','☀'][i%10]
 return '<svg viewBox="0 0 360 430" xmlns="http://www.w3.org/2000/svg">'+circle(180,215,162,'#ffffff42')+star(42,62,1)+star(306,88,1.4)+star(55,335,.7)+star(315,321,1)+ '<ellipse cx="180" cy="391" rx="107" ry="12" fill="#30234222"/>'+path('M97 374 Q92 238 180 238 Q268 238 263 374 Q180 409 97 374',fur)+circle(180,326,57,milk)+side+mirror(side)+ '<rect x="66" y="103" width="228" height="176" rx="87" fill="'+fur+'"/>'+circle(142,202,62,milk)+circle(218,202,62,milk)+eye+mirror(eye)+path('M167 207 Q180 199 193 207 Q180 229 167 207',d)+'<path d="M164 228 Q180 246 196 228" stroke="'+d+'" stroke-width="5" fill="none" stroke-linecap="round"/>'+ (i%3===1?'<g fill="none" stroke="'+d+'" stroke-width="5"><circle cx="131" cy="194" r="36"/><circle cx="229" cy="194" r="36"/><path d="M167 194H193"/></g>':'')+(i%3===0?path('M144 116 L132 68 165 87 180 55 198 87 228 68 216 116Z','#ffca39')+circle(180,98,8,milk):i%3===1?path('M178 115 Q107 60 161 63 Q182 65 178 115 M180 115 Q183 50 225 69 Q237 94 180 115','#287966'):circle(180,101,21,'#f87c77')+circle(180,101,10,'#ffdb72'))+path('M93 268 Q180 295 267 268 L255 298 Q180 324 105 298Z',d)+circle(180,330,46,'#ffca47')+circle(180,330,39,'#ffeb9d')+'<text x="180" y="348" text-anchor="middle" font-family="Segoe UI Symbol" font-size="50" fill="'+d+'">'+badge+'</text>'+circle(118,332,26,fur)+circle(242,332,26,fur)+'</svg>'}
-function reveal(j,again=false){
+function reveal(j,again=false){if(mode)return reading(j,again);
 if(!again&&state.used.includes(j))return
 let i=state.order[j], [n,p,t,q,url]=hero(i),tile=$('grid').children[j],r=tile.getBoundingClientRect(),color=pal[(j+Math.floor(j/6)*2)%6]
 if(mode){
@@ -76,5 +119,128 @@ show('<h2>Свои герои</h2><select onchange="edit(+this.value)">'+names.m
 }
 async function upload(el){if(!el.files.length)return;let btn=$('saveBtn');btn.disabled=true;try{let img=await createImageBitmap(el.files[0]),cv=document.createElement('canvas'),s=Math.min(1,540/Math.max(img.width,img.height));cv.width=img.width*s;cv.height=img.height*s;let ctx=cv.getContext('2d');ctx.fillStyle='#fff9ee';ctx.fillRect(0,0,cv.width,cv.height);ctx.drawImage(img,0,0,cv.width,cv.height);photo=cv.toDataURL('image/jpeg',.78)}catch{alert('Попробуйте файл JPG или PNG.')}btn.disabled=false}
 function update(i,reset=false){let arr=[0,1,2,3].map(k=>$('f'+k).value.trim());if(reset)delete custom[i];else{if(arr.includes(''))return alert('Заполните все поля');custom[i]=[...arr,photo]}try{localStorage.setItem('starsCast1',JSON.stringify(custom))}catch{alert('Изменения доступны только до закрытия страницы.')}pop.close()}
+function sparks(n,w,h){return Array.from({length:n},(_,i)=>'<circle class="twinkle" style="animation-delay:-'+i%7*.55+'s" fill="'+(i%4?'#fff3ca':'#ff8ecc')+'" cx="'+(i*139.4%w)+'" cy="'+(i*i*31.1%h)+'" r="'+(1+i%4*.65)+'"/>').join('')}
+function orb(){return `<svg viewBox="0 0 640 550"><defs>
+<radialGradient id="glass" cx=".5" cy=".55" r=".56"><stop stop-color="#ffefa4"/><stop offset=".15" stop-color="#ffbe7c"/><stop offset=".4" stop-color="#df597c"/><stop offset=".78" stop-color="#682367"/><stop offset=".92" stop-color="#39134f"/><stop offset="1" stop-color="#bb66ad"/></radialGradient>
+<radialGradient id="halo"><stop stop-color="#ffe085"/><stop offset=".62" stop-color="#f573cc" stop-opacity=".44"/><stop offset="1" stop-color="#ab70ff" stop-opacity="0"/></radialGradient>
+<linearGradient id="hand" x2=".8" y2="1"><stop stop-color="#ad668b" stop-opacity=".15"/><stop offset=".7" stop-color="#fbc282"/><stop offset="1" stop-color="#fff7ae"/></linearGradient>
+<linearGradient id="stand" x2="0" y2="1"><stop stop-color="#aa5187"/><stop offset=".1" stop-color="#542258"/><stop offset="1" stop-color="#13092e"/></linearGradient>
+<path id="handshape" d="M28 160Q49 140 65 90L118 74Q160 51 142 87L110 109C92 132 123 139 151 120L185 90Q205 104 182 133L144 173Q130 210 106 220Q67 265 32 235Q28 225 47 229C80 232 72 215 57 210L17 192Q6 165 34 174L73 188C103 192 96 176 74 172Z" fill="url(#hand)" stroke="#ffd986" stroke-opacity=".55"/>
+</defs>
+<circle cx="320" cy="270" r="274" fill="url(#halo)"/>${sparks(44,630,510)}
+<ellipse cx="320" cy="490" rx="183" ry="14" fill="#100721"/>
+<circle cx="320" cy="280" r="178" fill="url(#glass)" stroke="#e495c8" stroke-width="2"/>
+<circle id="fog" cx="316" cy="292" r="162" fill="url(#halo)"/><circle cx="430" cy="151" r="52" fill="url(#halo)"/>
+<path d="M188 190 Q260 88 385 130 Q261 113 188 190" fill="#ffe9ec" opacity=".44"/>
+<g transform="translate(244 209)">${sparks(20,154,143)}</g>
+<g id="palms"><use href="#handshape" transform="translate(-10 -29) rotate(-12 96 134)"/><use href="#handshape" transform="translate(644 71) scale(-1 1) rotate(-14 96 134)"/></g>
+<path fill="url(#stand)" d="M213 429H427L437 460H203Z M198 460H442L461 490H179Z"/><path d="M214 429H426M200 461H440" stroke="#ffc88e"/><path fill="#ffd698" d="M320 446l5 11 11 4-11 4-5 11-5-11-11-4 11-4Z"/></svg>`}
+function post(){return `<svg viewBox="0 0 640 550"><defs>
+<clipPath id="room"><rect x="6" y="9" width="628" height="532" rx="100"/></clipPath>
+<linearGradient id="wall" x2=".7" y2="1"><stop stop-color="#ffc065"/><stop offset="1" stop-color="#602e39"/></linearGradient>
+<linearGradient id="coat"><stop stop-color="#702438"/><stop offset=".6" stop-color="#be4430"/><stop offset="1" stop-color="#792331"/></linearGradient>
+<linearGradient id="night" x2="0" y2="1"><stop stop-color="#40395f"/><stop offset="1" stop-color="#b9bfe3"/></linearGradient>
+<radialGradient id="light"><stop stop-color="#fffcb8"/><stop offset="1" stop-color="#ffc053" stop-opacity="0"/></radialGradient>
+<g id="pkg"><path fill="#e39e61" d="M0 0H78V56H0Z"/><path fill="#ffcb83" d="M0 0H78L0 56Z"/><path stroke="#a43530" stroke-width="7" d="M38 0V56M0 23H78"/></g>
+<filter id="papergrain"><feTurbulence baseFrequency=".55" numOctaves="3" stitchTiles="stitch"/></filter></defs>
+<g clip-path="url(#room)">
+<path fill="url(#wall)" d="M0 0H640V550H0Z"/>
+<path fill="url(#night)" stroke="#552d37" stroke-width="19" d="M-20 0H204V450H-20Z"/>
+<path fill="#625677" d="M0 215L83 70 178 244V407H0Z"/><path fill="#eee1db" d="M-15 223L83 64 186 239 81 105Z"/>
+<path fill="#ffcb74" d="M61 173H78V211H61ZM85 173H102V211H85ZM27 248H48V293H27Z"/>
+<path fill="#8988b3" d="M69 305L158 164 202 240V410H69Z"/><path fill="#eee4f1" d="M66 305L157 158 196 224 154 194Z M0 369L198 284V420H0Z"/>
+<path fill="#ffdca2" d="M137 261H151V293H137ZM157 261H171V293H157Z"/>
+${sparks(44,190,362)}
+<path d="M0 97H199M0 328H199M117 0V345" stroke="#533141" stroke-width="11"/>
+<path fill="#482436" d="M484 0H640V410H484Z"/>${[80,178,276].map((y,i)=>'<g transform="translate(495 '+y+')"><use href="#pkg"/><use href="#pkg" x="88" y="-15" transform="scale(1 1.28)"/><path d="M-23 56H158V74H-23Z" fill="#894630"/><path d="M-23 56H158" stroke="#ffbf69" stroke-width="4"/></g>').join('')}
+<circle cx="281" cy="68" r="176" fill="url(#light)"/><path d="M280 0V36" stroke="#602734" stroke-width="6"/><circle cx="280" cy="72" r="23" fill="#fff6bc"/><path d="M219 72L258 29H302L341 72Z" fill="#793232"/>
+<g transform="translate(0 10)">
+<path fill="#3b1b27" d="M228 248Q213 97 332 86Q452 92 444 262L392 298Z"/>
+<path fill="url(#coat)" d="M186 408L231 261 312 228 389 245 461 411Z"/>
+<path fill="#f2935c" d="M300 204H360L357 267 304 280Z"/>
+<path fill="#c55939" d="M302 213L360 230 311 266Z"/>
+<path fill="#ffb977" d="M256 143Q324 79 390 135L399 195Q390 234 336 242Q272 227 256 143"/>
+<path fill="#57212a" d="M256 130L362 111Q343 150 279 174L310 261 233 235Z"/>
+<path fill="#72252a" d="M222 143Q219 77 307 76L375 86Q405 113 400 139L296 142Z"/>
+<path fill="#c5442e" d="M222 130Q235 78 311 77L366 85 310 113Z"/>
+<path fill="#471e2b" d="M262 135Q335 107 436 133Q425 159 325 144Z"/>
+<path fill="#ffda88" d="M308 94H341V114H308Z"/><path fill="none" stroke="#964335" stroke-width="2" d="M308 94L324 106 341 94"/>
+<path fill="#fff3d5" d="M299 177Q314 159 335 176Q319 190 299 177M358 175Q371 158 386 172Q377 184 358 175"/>
+<g fill="#371927"><ellipse cx="324" cy="176" rx="6" ry="8"/><ellipse cx="375" cy="173" rx="6" ry="8"/><path d="M295 162Q316 144 331 159Q315 154 295 162M361 158Q374 143 388 159Q373 152 361 158"/></g>
+<path fill="#d9754c" d="M349 173L361 194 347 196Z"/><path fill="#94342b" d="M323 205Q354 218 378 198Q357 233 323 205"/><path fill="#fff3d5" d="M329 207Q358 216 373 202Q358 218 329 207"/>
+<path fill="#601e2a" d="M254 255L282 222 346 255 391 228 410 268 341 303Z"/><path fill="#e55631" d="M266 248L282 222 346 255 391 228 396 243 341 278Z"/>
+<path fill="#e6a04f" d="M276 265L288 270 372 407H348Z"/>
+<g id="leftArm"><path fill="url(#coat)" d="M251 259L224 265 153 361 209 398 274 305Z"/><path fill="#ffb174" d="M194 366L232 355 266 375 251 400 207 396Z"/></g>
+<g id="rightArm"><path fill="url(#coat)" d="M397 261L431 265 502 364 441 396 389 315Z"/><path fill="#ffb174" d="M461 366L435 356 390 373 400 399 454 395Z"/></g></g>
+<path fill="#783c32" d="M0 403L640 392V550H0Z"/><path fill="#b5683e" d="M0 403L640 392V466L0 519Z"/><path fill="#eb9c58" d="M0 406L640 392 0 438Z"/>
+<use href="#pkg" x="17" y="380"/><use href="#pkg" x="545" y="422"/>
+<rect width="640" height="550" filter="url(#papergrain)" opacity=".11" style="mix-blend-mode:multiply"/>
+</g>
+<g id="parcel"><ellipse cx="320" cy="439" rx="106" ry="12" fill="#40163166"/>
+<path fill="#ffca77" d="M239 342H401V435H239Z"/><path fill="#e78b45" d="M239 342H401V377L239 357Z"/>
+<path id="ribbon" fill="#ab2532" d="M307 344H333V435H307Z"/>
+<circle id="shine" cx="320" cy="315" r="104" fill="url(#light)"/>
+<g id="lid"><path fill="#ffdc95" d="M231 321H409V350H231Z"/><path fill="#c8322c" d="M306 321H334V350H306Z"/></g>
+<path id="bow" stroke="#bd2828" stroke-width="10" fill="none" d="M320 321C237 318 278 246 320 321C403 318 362 246 320 321Z"/></g></svg>`}let turn=0,phase='idle'
+function stage(){
+ turn++;phase='idle'
+ const done=state.used.length===30,m=mode===1
+ $('grid').innerHTML='<div class="intro"><small>✦ &nbsp; '+(m?'Звёздная колода':'Зимняя почта')+' &nbsp; / &nbsp; '+state.used.length+' из 30</small><h2>'+labels[mode]+'</h2><p id="prompt" aria-live="polite">'+(done?'Все карточки открыты. Спасибо за игру!':m?'Коснитесь шара, чтобы узнать, что приготовили для вас звёзды.':'Курьер уже на месте. Закажите подарок, а затем нажмите на коробку.')+'</p><button id="action" onclick="go()">'+(done?'Завершить игру':m?'Узнать предсказание':'Получить подарок')+'</button></div><div class="scene" id="stage">'+(m?orb():post())+'<button id="hit" aria-label="'+(m?'Шар предсказаний':'Открыть подарок')+'" onclick="go()" '+(!m||done?'hidden':'')+'></button></div>'
+ $('count').textContent='Осталось '+(30-state.used.length)+' из 30'
+}
+function go(){
+ if(phase==='busy'||pop.open)return
+ let j=state.order.findIndex((_,k)=>!state.used.includes(k))
+ if(j<0)return finish()
+ const ticket=turn,m=mode===1,opening=phase==='ready',root=$('stage'),short=matchMedia('(prefers-reduced-motion: reduce)').matches
+ phase='busy';$('action').disabled=true;$('hit').hidden=true
+ root.className='scene '+(m?'mix':opening?'opening':'packing')
+ $('action').textContent=m?'Тасуем карты…':opening?'Открываем…':'Упаковываем…'
+ $('prompt').textContent=m?'Загадайте желание. Одна карта уже летит к вам.':opening?'Внутри — пожелание для вас.':'Коробка, крышка, лента и последний штрих…'
+ if(m)for(let i=0;i<9;i++){let a=i*Math.PI/4;root.insertAdjacentHTML('beforeend','<div aria-hidden="true" class="tarot" style="--delay:'+i*.026+'s;--dx:'+Math.cos(a)*135+'%;--dy:'+Math.sin(a)*64+'%;--rot:'+(i-4)*13+'deg">☾</div>')}
+ setTimeout(()=>{
+ if(ticket!==turn)return;if(pop.open)pop.close()
+ if(!m&&!opening){root.className='scene ready';phase='ready';$('action').disabled=false;$('hit').hidden=false;$('action').textContent='Открыть подарок';$('prompt').textContent='Посылка у вас! Нажмите на неё, чтобы прочитать пожелание.';return}
+ state.used.push(j);save();draw();reading(j)
+ },short?70:m?2680:opening?580:2410)
+}
+const signs=[
+'M12 50V34Q12 26 22 26H78Q88 26 88 34V50M20 58V48H80V58M20 46H6V72H94V46H80M18 72V79M82 72V79',
+'M29 20H71V84H29ZM42 20V13H58V20M56 31L40 54H52L46 73 63 47H51Z',
+'M28 13H72V87H28ZM28 70H72M46 78H54M34 27L66 56M65 27L35 56',
+'M20 20H40V64Q40 82 16 76Q6 69 20 59ZM53 20H73V59Q92 72 76 77Q53 82 53 62ZM20 30H40M53 30H73',
+'M28 79Q52 61 38 44L69 62 78 51 62 32 49 20 47 32Q19 25 18 66M62 32L80 12 55 27M53 39H56',
+'M23 84V17H77V84M23 17L60 28V89L23 84M50 56H52M12 84H88',
+'M18 47H71Q69 76 46 76Q20 76 18 47M71 51Q94 47 84 63L64 68M16 80H80M34 36Q27 30 36 18M51 36Q44 30 53 18',
+'M18 77L57 38 63 44 24 83ZM65 12L70 25 84 30 70 35 65 48 60 35 46 30 60 25ZM23 25H37M30 18V32',
+'M50 73L21 43C8 19 42 16 50 34C58 16 92 19 79 43ZM19 70Q44 97 80 70M70 69H81V80',
+'M15 30L34 49 50 21 66 49 85 30 74 74H26ZM25 64H75',
+'M35 18H65V71H35ZM50 71V84M45 32H55M45 44H55M45 56H55M21 48L14 54M79 48L86 54',
+'M17 24H83V80H17ZM17 40H83M33 16V31M67 16V31M32 58L45 69 67 49',
+'M15 32H85V76H15ZM15 44H85M24 32V44M76 32V44M44 51L59 60 44 69Z',
+'M22 22H78V67L50 83 22 67ZM22 35L50 52 78 35M16 15H84',
+'M50 29A25 25 0 1 0 51 29M50 40V55L63 62M18 31L32 17M68 17L82 31M36 75L29 84M65 75L72 84',
+'M31 68L16 44Q17 35 32 48V25Q38 20 41 28V42 18Q48 12 51 22V41 23Q60 17 60 29V45 32Q70 26 71 40V62L60 81H36ZM78 21L86 14M79 36H91',
+'M12 30H88V43Q74 50 88 57V70H12V57Q26 50 12 43ZM62 30V70M28 50H49',
+'M38 28Q50 6 62 28V53Q50 73 38 53ZM27 45Q28 73 50 73Q72 72 73 45M50 73V84M35 84H65',
+'M13 27H87V75H13ZM13 27L50 56 87 27M13 75L40 49M87 75L60 49',
+'M49 41A18 18 0 1 0 41 49L74 82 83 73 77 67 82 62 76 56 69 62ZM29 29H32',
+'M50 32A9 9 0 1 0 49 32V80M30 44H70M14 55Q50 107 86 55M14 69V55H28M72 55H86V69',
+'M13 57Q50 31 87 57Q50 80 13 57ZM13 57V72Q50 94 87 72V57M41 46V22H59V46',
+'M34 30V71Q7 67 19 82Q35 90 34 71M34 30L76 19V59Q49 56 61 71Q77 80 76 59M34 40L76 29',
+'M50 12L60 39 89 40 66 58 74 86 50 69 26 86 34 58 11 40 40 39Z',
+'M50 26A29 29 0 1 0 51 26M50 26V15M40 15H60M50 55L67 38M71 33L79 25',
+'M12 47L88 16 66 83 46 61 32 75 34 55 88 16 46 61Z',
+'M12 26L36 16 64 26 88 16V74L64 84 36 74 12 84ZM36 16V74M64 26V84',
+'M50 82V37Q26 40 20 18Q47 14 50 37M50 58Q52 28 82 33Q83 57 50 58M28 82H72',
+'M21 75L27 57 67 17 83 33 43 73 21 75ZM27 57L43 73M59 25L75 41',
+'M17 44H83V56H17ZM26 56V82M74 56V82M50 44V30Q34 29 35 16Q50 14 50 30Q65 14 66 16Q66 29 50 30']
+function reading(j,again=false){
+ let i=state.order[j],[n,t]=card(i),m=mode===1
+ show(`<div class="reading"><small>✦ &nbsp; ${m?'Карта':'Посылка'} № ${String(j+1).padStart(2,'0')} &nbsp; ✦</small><svg viewBox="-10 -10 120 120" fill="none" stroke="${m?'#ffdc99':'#973f32'}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="51" stroke-width="1"/><circle cx="50" cy="50" r="55" stroke-dasharray="1 6" stroke-width="1"/><path d="${m?signs[i]:signs[18]}"/></svg><h2>${esc(n)}</h2><p>${esc(t)}</p><nav><button onclick="pop.close()">${m?'К шару':'К курьеру'}</button>${again?'<button onclick="past()">История</button>':''}</nav></div>`,false)
+ if(!again&&!matchMedia('(prefers-reduced-motion: reduce)').matches)pop.animate([{transform:m?'perspective(900px) rotateY(-90deg) scale(.68)':'translateY(30%) scale(.3)',opacity:0},{transform:'none',opacity:1}],{duration:520,easing:'ease-out'})
+}
+
+
 switchTo(0)
 </script></html>
