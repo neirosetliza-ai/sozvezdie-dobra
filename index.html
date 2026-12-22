@@ -7,6 +7,17 @@ dialog{padding:0;border:none;border-radius:28px;max-width:94vw;max-height:94dvh;
 article{background:#fff9ee;border-radius:28px;padding:clamp(22px,4vw,50px);width:min(850px,93vw);overflow-wrap:anywhere;border-top:14px solid var(--color,#ffc871)}
 small{letter-spacing:.12em;text-transform:uppercase;font-weight:700}article p{font-size:clamp(18px,2.7vh,24px);line-height:1.45}article h2{margin-top:20px}blockquote{background:var(--color,#fee9be);margin:20px 0;padding:18px 24px;border-radius:18px;font-size:clamp(19px,2.7vh,25px);font-weight:600;line-height:1.32}article nav{margin-top:24px}.line{font-weight:600;font-size:21px}.line span{color:#954026}#list{display:grid;gap:8px;margin-top:16px}#list button{text-align:left;border-radius:12px}summary{cursor:pointer}details{margin-top:12px}details p{font-size:18px}
 @media(max-width:800px){#board{grid-template-columns:repeat(5,1fr);grid-auto-rows:clamp(53px,8.5dvh,100px)}button,input{font-size:14px;padding:9px 12px}body{font-size:15px}header,footer,.top{gap:8px}.tile:after{display:none}.tile:before{font-size:13px;top:1%}.top b{font-size:17px}.tile{border-radius:11px}main{padding:12px 0}input{width:100%}.top label{width:100%}nav{gap:6px}article nav{justify-content:center}footer strong{font-size:15px}}
+article:has(.line){--space:clamp(22px,3.7vh,34px);padding:clamp(30px,4.6vw,52px)}
+article .line+h2{margin-top:var(--space)}
+article .line~p{margin:var(--space) 0;line-height:1.55}
+article blockquote{padding:22px 26px;margin:var(--space) 0;line-height:1.42}
+article details+nav{margin-top:clamp(30px,4.6vh,44px);justify-content:space-between;gap:22px 40px}
+@media(max-width:650px){
+article:has(.line){padding:26px 22px;--space:22px}
+article blockquote{padding:18px}
+article details+nav{flex-direction:column;text-align:center;margin-top:30px;gap:20px}
+article details+nav button{width:100%;padding:14px;font-size:16px}
+}
 </style>
 <main><header><h1><span>✦</span> Герои среди нас</h1><nav><button onclick="rules()">Как играть</button><button onclick="past()">История</button><button aria-label="Во весь экран" title="Во весь экран" onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">⛶</button></nav></header>
 <div class=top><p id=hint></p><label id=person><input id=who maxlength=35 autocomplete=off aria-label="Для кого карточка" placeholder="Имя по желанию"></label></div>
@@ -48,3 +59,4 @@ function restart(){show('<h2>Начать новый круг?</h2><p>Истор
 function finish(){show('<small>✦ Герои среди нас</small><h2>Спасибо, что вы рядом!</h2><p>За эти полгода мы успели сделать многое. Сегодня мы вспомнили, кто первым протянул руку, кто научил нас новому, а кто просто вовремя спросил «Ты как?»</p><p>Пусть каждый унесёт с собой слова, которые сегодня услышал в свой адрес.</p><nav>'+back+'<button class=dark onclick="past()">Вспомнить наш круг</button></nav>')}
 game?draw():fresh()
 </script></html>
+
